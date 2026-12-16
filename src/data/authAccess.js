@@ -1,0 +1,196 @@
+export default {
+  id: 'auth-access',
+  lecture: 7,
+  title: 'Authentication & Access Control',
+  subtitle: 'Factors, passwords, DAC/MAC/RBAC/ABAC',
+  questions: [
+    {
+      q: 'Authentication is defined as:',
+      correct: 'Verifying a claim of identity',
+      wrong: [
+        'Regulating the use of resources according to a policy',
+        'Encrypting data at rest',
+        'Logging all user actions',
+      ],
+      explain: 'The first distractor is the definition of access control. Authentication answers "who are you?", and access control answers "what may you do?".',
+    },
+    {
+      q: 'A smartcard used to log in is which authentication factor?',
+      correct: 'Possession (something you have)',
+      wrong: ['Knowledge (something you know)', 'Inherence (something you are)', 'Location (somewhere you are)'],
+      explain: 'Knowledge: password or PIN. Possession: smartcard or token. Inherence: fingerprint, iris, typing dynamics.',
+    },
+    {
+      q: 'Typing dynamics (how you type) is which authentication factor?',
+      correct: 'Inherence (something you are)',
+      wrong: ['Knowledge (something you know)', 'Possession (something you have)', 'It is not an authentication factor'],
+      explain: 'Behavioural biometrics count as inherence, like fingerprints and iris scans.',
+    },
+    {
+      q: 'Is "password + security question" multi-factor authentication?',
+      correct: 'No, both are knowledge factors',
+      wrong: [
+        'Yes, it uses two different secrets',
+        'Yes, if the security question is hard',
+        'Only if the password is longer than 12 characters',
+      ],
+      explain: 'MFA needs factors of different types. Two things you know are still a single factor.',
+    },
+    {
+      q: 'A hardware security key that must be unlocked with a PIN combines which factors?',
+      correct: 'Possession and knowledge',
+      wrong: ['Knowledge only', 'Possession only', 'Inherence and knowledge'],
+      explain: 'You need both the physical key (have) and the PIN (know), so it is two factors.',
+    },
+    {
+      q: 'Storing passwords hashed (and salted) on the server mainly mitigates which attack on knowledge-based authentication?',
+      correct: 'Server breach',
+      wrong: ['Snooping (shoulder surfing)', 'Sniffing', 'Spoofing'],
+      explain: 'Countermeasures from the lecture: long passwords vs guessing, HTTPS vs sniffing, rate limits vs online guessing, hashing vs server breach, plus MFA and password wallets.',
+    },
+    {
+      q: 'Login rate limits mainly mitigate:',
+      correct: 'Online password guessing',
+      wrong: ['Server breach', 'Network sniffing', 'Cookie theft via XSS'],
+      explain: 'Limiting attempts per account or IP makes online brute force very slow.',
+    },
+    {
+      q: 'Following Bruce Schneier\'s advice, a good master password is built by:',
+      correct: 'Taking the initial letters of a personal sentence and adding personal tricks',
+      wrong: [
+        'Using a dictionary word followed by the year',
+        'Using the same strong password everywhere',
+        'Using your pet\'s name with a capital letter',
+      ],
+      explain: 'E.g. "When I was in Grade 4, I forged my dad\'s signature" becomes W1wiG4,,,1fmds). Use it as the master password of a password manager.',
+    },
+    {
+      q: 'In passkey (WebAuthn) authentication, what does the server store?',
+      correct: 'A credential ID and the user\'s public key',
+      wrong: ['The user\'s private key', 'A salted password hash', 'The user\'s fingerprint image'],
+      explain: 'The private key stays in the authenticator. The server verifies signatures with the public key, so a server breach leaks nothing reusable.',
+    },
+    {
+      q: 'With cookie-based authentication, an attacker who steals a valid session cookie can:',
+      correct: 'Impersonate the user without knowing the password',
+      wrong: [
+        'Recover the user\'s password from the cookie',
+        'Do nothing, because cookies are encrypted with the password',
+        'Only read public pages',
+      ],
+      explain: 'After login, the cookie is the proof of authentication. This is why cookie hijacking (e.g. via XSS) is so dangerous.',
+    },
+    {
+      q: 'Access control is defined as:',
+      correct: 'The process by which use of system resources is regulated according to a security policy',
+      wrong: [
+        'Verifying a claim of identity',
+        'Encrypting files so only the owner can read them',
+        'Detecting intrusions on a network',
+      ],
+      explain: 'Its mechanisms are authentication, policies (models) and policy implementations.',
+    },
+    {
+      q: 'In Discretionary Access Control (DAC), who controls access permissions?',
+      correct: 'The data owner',
+      wrong: ['The operating system', 'The administrator only', 'The environment (time, location)'],
+      explain: 'DAC: data owner. MAC: operating system. RBAC: administrator. ABAC: administrator plus environment.',
+    },
+    {
+      q: 'A user runs "chmod 666 myfile" to give everyone read and write access. Which access control model is this?',
+      correct: 'Discretionary Access Control (DAC)',
+      wrong: ['Mandatory Access Control (MAC)', 'Role-Based Access Control (RBAC)', 'Bell-LaPadula'],
+      explain: 'In DAC, subjects can change permissions on their own files and pass them on to others.',
+    },
+    {
+      q: 'Bell-LaPadula is designed to protect:',
+      correct: 'Confidentiality: "no read up, no write down"',
+      wrong: [
+        'Integrity: "no read down, no write up"',
+        'Availability: "no denial of service"',
+        'Confidentiality: "no read down, no write up"',
+      ],
+      explain: 'Under BLP, secrets cannot flow to lower classification levels.',
+    },
+    {
+      q: 'Under Bell-LaPadula, a subject cleared for SECRET wants to WRITE a CONFIDENTIAL document. What happens?',
+      correct: 'Denied, because of "no write down"',
+      wrong: [
+        'Allowed, because SECRET is higher than CONFIDENTIAL',
+        'Denied, because of "no read up"',
+        'Allowed only for reading',
+      ],
+      explain: 'Writing down could leak SECRET information into a less protected document.',
+    },
+    {
+      q: 'The Biba model protects integrity. Its rules allow a subject to:',
+      correct: 'Read up and write down (no read down, no write up)',
+      wrong: [
+        'Read down and write up',
+        'Read and write only at its own level',
+        'Read anything and write anything',
+      ],
+      explain: 'Biba is the dual of BLP: low-integrity data must not contaminate high-integrity subjects or objects.',
+    },
+    {
+      q: 'An Access Control List (ACL) corresponds to:',
+      correct: 'A column of the access control matrix (per object)',
+      wrong: [
+        'A row of the access control matrix (per subject)',
+        'The whole matrix',
+        'The diagonal of the matrix',
+      ],
+      explain: 'Capability lists are rows (per subject). ACLs are columns (per object).',
+    },
+    {
+      q: 'What does the SetUID bit on an executable do?',
+      correct: 'The program runs with the privileges of the file\'s owner',
+      wrong: [
+        'The program runs with the privileges of the user who started it, only',
+        'It prevents the file from being deleted',
+        'It encrypts the executable',
+      ],
+      explain: 'E.g. passwd is SetUID root so normal users can update /etc/shadow. "find / -perm /6000" lists SetUID/SetGID files, a common privilege-escalation check.',
+    },
+    {
+      q: 'Mandatory Access Control (MAC) follows which principle?',
+      correct: 'Everything not explicitly permitted is denied by default',
+      wrong: [
+        'Users decide who can access their files',
+        'Everything is permitted unless explicitly denied',
+        'Permissions depend only on the user\'s role',
+      ],
+      explain: 'MAC is used in military systems and hardened OSes like SELinux and AppArmor. Policies cannot be changed by users.',
+    },
+    {
+      q: 'Android combines which access control approaches?',
+      correct: 'DAC (user-granted app permissions) and SELinux (MAC)',
+      wrong: ['Only RBAC', 'Only Bell-LaPadula', 'ABAC and Biba'],
+      explain: 'Users grant permissions like camera or location (DAC), while SELinux enforces policies that users and apps cannot alter.',
+    },
+    {
+      q: '"IT staff can reset any user\'s password if the staff member is in Denmark AND the password has expired." This policy is typical of:',
+      correct: 'Attribute-Based Access Control (ABAC)',
+      wrong: ['Discretionary Access Control (DAC)', 'Bell-LaPadula', 'Capability lists'],
+      explain: 'ABAC uses attributes of the subject, object and environment (e.g. location, time) and is dynamic and fine-grained.',
+    },
+    {
+      q: 'Permissions are assigned to "admin", "user" and "guest" and people are assigned to these. This is:',
+      correct: 'Role-Based Access Control (RBAC)',
+      wrong: ['Mandatory Access Control (MAC)', 'Discretionary Access Control (DAC)', 'Biba'],
+      explain: 'RBAC is non-mandatory, increasingly used by enterprises, and can co-exist with MAC.',
+    },
+    {
+      q: 'The policy rules "Alice can downgrade any file" and "Alice cannot write Charlie\'s files" form:',
+      correct: 'An inconsistency (contradiction: can(x) and cannot(x))',
+      wrong: ['A redundancy', 'A role hierarchy', 'A capability'],
+      explain: 'Downgrading Charlie\'s file implies writing it, which another rule forbids.',
+    },
+    {
+      q: 'What is the most common fingerprint pattern?',
+      correct: 'Loop (about 60%)',
+      wrong: ['Whorl (about 35%)', 'Arch (about 5%)', 'Minutia (about 80%)'],
+      explain: 'Fingerprint recognition identifies minutiae such as ridge endings and bifurcations.',
+    },
+  ],
+}

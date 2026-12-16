@@ -1,0 +1,208 @@
+export default {
+  id: 'frameworks',
+  lecture: 8,
+  title: 'Frameworks for Cybersecurity',
+  subtitle: 'Diamond Model, MITRE ATT&CK & forensics',
+  questions: [
+    {
+      q: 'What are the four core features of the Diamond Model of intrusion analysis?',
+      correct: 'Adversary, Capability, Infrastructure, Victim',
+      wrong: [
+        'Reconnaissance, Weaponisation, Delivery, Exploitation',
+        'Confidentiality, Integrity, Availability, Authenticity',
+        'Identify, Protect, Detect, Respond',
+      ],
+      explain: 'Who (adversary), what (capability), how (infrastructure) and whom (victim).',
+    },
+    {
+      q: 'In a ransomware case, the malware file "Important information for candidates.pdf.exe" and its SHA1 hash belong to which Diamond Model feature?',
+      correct: 'Capability',
+      wrong: ['Infrastructure', 'Adversary', 'Victim'],
+      explain: 'Capability covers the tools and techniques used, such as malware and its functionality.',
+    },
+    {
+      q: 'The sender email address and the exfiltration IP address used by an attacker belong to which Diamond Model feature?',
+      correct: 'Infrastructure',
+      wrong: ['Capability', 'Adversary', 'Victim'],
+      explain: 'Infrastructure covers the resources used to deliver the capability and communicate: emails, IPs, domains, wallets.',
+    },
+    {
+      q: 'MITRE ATT&CK is best described as:',
+      correct: 'A globally accessible knowledge base of adversary tactics and techniques based on real-world observations',
+      wrong: [
+        'An antivirus product',
+        'A legal framework for cybercrime',
+        'An encryption standard',
+      ],
+      explain: 'It is used to describe attacks systematically, plan detection and mitigation, and plan red-team exercises.',
+    },
+    {
+      q: 'In MITRE ATT&CK, a TACTIC describes:',
+      correct: 'What the adversary tries to achieve (the reason for an action)',
+      wrong: [
+        'How the adversary achieves an action',
+        'The specific tool used',
+        'The identity of the adversary group',
+      ],
+      explain: 'Techniques describe the how, sub-techniques make it concrete, and procedures name specific implementations or tools.',
+    },
+    {
+      q: 'Which statement about ATT&CK tactics is correct?',
+      correct: 'They are unordered, and an attack does not have to include all of them',
+      wrong: [
+        'They must always occur in a fixed order',
+        'Every attack includes all 14 tactics',
+        'Tactics only apply to mobile devices',
+      ],
+      explain: 'Unlike the cyber kill chain stages, the 14 Enterprise tactics are not a strict sequence.',
+    },
+    {
+      q: 'An attacker browses LinkedIn to learn the names of new employees at a target company. Which ATT&CK tactic is this?',
+      correct: 'Reconnaissance',
+      wrong: ['Discovery', 'Initial Access', 'Collection'],
+      explain: 'This is Gather Victim Identity Information: Employee Names (T1589.003). Discovery happens inside the target\'s systems.',
+    },
+    {
+      q: 'An attacker compromises an old Warhammer fan website so phishing emails from it look trustworthy. Which ATT&CK tactic is this?',
+      correct: 'Resource Development',
+      wrong: ['Initial Access', 'Reconnaissance', 'Persistence'],
+      explain: 'This is Compromise Infrastructure: Domains (T1584.001), acquiring resources for the attack.',
+    },
+    {
+      q: 'An employee receives an email with a link to a malicious "fan-made game". Which ATT&CK tactic does the email belong to?',
+      correct: 'Initial Access',
+      wrong: ['Execution', 'Lateral Movement', 'Command and Control'],
+      explain: 'This is Phishing: Spearphishing Link (T1566.002). Running the downloaded file afterwards is Execution (T1204.002).',
+    },
+    {
+      q: 'The attacker uses stolen credentials for a cloud account to keep access over time. Which ATT&CK tactic is this?',
+      correct: 'Persistence',
+      wrong: ['Exfiltration', 'Impact', 'Reconnaissance'],
+      explain: 'This is Valid Accounts: Cloud Accounts (T1078.004). It is often less detectable than persistent malware.',
+    },
+    {
+      q: 'A misconfiguration lets developers assign themselves any permission, and the attacker grants a compromised account full admin rights. Which tactic is this?',
+      correct: 'Privilege Escalation',
+      wrong: ['Credential Access', 'Defense Evasion', 'Discovery'],
+      explain: 'This is Account Manipulation: Additional Cloud Roles (T1098.003). The misconfiguration violates least privilege.',
+    },
+    {
+      q: 'After gaining admin rights, the attacker disables logging of their account\'s activities. Which tactic is this?',
+      correct: 'Defense Evasion',
+      wrong: ['Impact', 'Persistence', 'Collection'],
+      explain: 'This is Impair Defenses: Disable or Modify Cloud Logs (T1562.008). Too much tampering can itself raise alarms.',
+    },
+    {
+      q: 'The attacker finds a script with hard-coded credentials in a private code repository. Which tactic is this?',
+      correct: 'Credential Access',
+      wrong: ['Discovery', 'Collection', 'Initial Access'],
+      explain: 'This is Unsecured Credentials: Credentials in Files (T1552.001).',
+    },
+    {
+      q: 'Using the IT admin\'s email account, the attacker sends the CEO a "security tool" (malware) to install. Which tactic is this?',
+      correct: 'Lateral Movement',
+      wrong: ['Initial Access', 'Reconnaissance', 'Exfiltration'],
+      explain: 'This is Internal Spearphishing (T1534). It is harder to detect than external phishing because it comes from a valid internal account.',
+    },
+    {
+      q: 'A VNC remote-desktop tool gives the attacker full remote control of a compromised computer. Which tactic is this?',
+      correct: 'Command and Control',
+      wrong: ['Execution', 'Exfiltration', 'Collection'],
+      explain: 'This is Remote Access Tools (T1219). Legitimate IT tools are less suspicious than explicit malware.',
+    },
+    {
+      q: 'Files are encrypted and a ransom is demanded. Which ATT&CK tactic is this?',
+      correct: 'Impact',
+      wrong: ['Exfiltration', 'Defense Evasion', 'Collection'],
+      explain: 'This is Data Encrypted for Impact (T1486): fulfilling the attack\'s objective.',
+    },
+    {
+      q: 'Naming malware "report.pdf.exe" so it looks like a PDF is which technique?',
+      correct: 'Masquerading (Defense Evasion)',
+      wrong: ['Spearphishing link (Initial Access)', 'Exfiltration over C2 channel', 'Account discovery'],
+      explain: 'T1036 Masquerading: making malicious artefacts appear legitimate to evade users and defences.',
+    },
+    {
+      q: 'In MITRE D3FEND, luring an attacker into a controlled environment (e.g. a honeypot) is part of:',
+      correct: 'Deceive',
+      wrong: ['Harden', 'Evict', 'Restore'],
+      explain: 'The D3FEND categories are Model, Harden, Detect, Isolate, Deceive, Evict, Restore.',
+    },
+    {
+      q: 'Which of the following is a typical Indicator of Compromise (IoC)?',
+      correct: 'The hash value of a malicious file',
+      wrong: [
+        'The company\'s organisational chart',
+        'The vendor of the office printers',
+        'The number of employees',
+      ],
+      explain: 'IoCs are technical artefacts such as IPs, file hashes and executed commands. Adversaries can change them, so they become outdated.',
+    },
+    {
+      q: 'How do investigators ensure the integrity of acquired digital evidence?',
+      correct: 'By comparing hash values of the original data and the acquired image',
+      wrong: [
+        'By encrypting the original disk',
+        'By rebooting the machine before imaging',
+        'By deleting temporary files first',
+      ],
+      explain: 'Matching hashes show the copy is bit-for-bit identical. This also supports the chain of custody.',
+    },
+    {
+      q: 'Why is turning a compromised device off immediately NOT always a good idea?',
+      correct: 'Volatile evidence such as memory and live network connections would be lost',
+      wrong: [
+        'It is illegal to turn off a compromised device',
+        'It always destroys the hard drive',
+        'Attackers are notified when a device is turned off',
+      ],
+      explain: 'Collection must consider volatility: capture fast-changing data (memory snapshots, connections) before it disappears.',
+    },
+    {
+      q: 'Which tool is primarily used for memory forensics?',
+      correct: 'Volatility',
+      wrong: ['Autopsy', 'Wireshark', 'Maltego'],
+      explain: 'Volatility is for memory, Autopsy for files and disks, Wireshark for network traffic. Maltego assists investigations.',
+    },
+    {
+      q: '"Chain of custody" in digital forensics refers to:',
+      correct: 'Documenting who handled the evidence, when and how',
+      wrong: [
+        'The order of tactics in an attack',
+        'The hierarchy of certificate authorities',
+        'The sequence of network hops of a packet',
+      ],
+      explain: 'It is essential if evidence may be used by law enforcement or in court.',
+    },
+    {
+      q: 'A main problem of anomaly-based intrusion detection is:',
+      correct: 'False positives, which cause alert fatigue (the "cry wolf" effect)',
+      wrong: [
+        'It can only detect known malware signatures',
+        'It requires no training data',
+        'It never misses an attack',
+      ],
+      explain: 'Anomaly detection depends on its training data. False negatives (missed attacks) are also a risk.',
+    },
+    {
+      q: 'Which is the correct order of incident response steps?',
+      correct: 'Triage, Contain, Analyse, Remediate, Recover',
+      wrong: [
+        'Recover, Analyse, Triage, Contain, Remediate',
+        'Contain, Recover, Triage, Remediate, Analyse',
+        'Analyse, Remediate, Contain, Triage, Recover',
+      ],
+      explain: 'Throughout the process, notify relevant stakeholders. This can be a legal obligation, e.g. under GDPR.',
+    },
+    {
+      q: 'Which of these is an anti-forensic technique?',
+      correct: 'Tampering with the system time to disrupt timeline creation',
+      wrong: [
+        'Creating a disk image',
+        'Comparing file hashes',
+        'Building an attack timeline',
+      ],
+      explain: 'Other examples: secure file deletion and log manipulation. See also the Defense Evasion tactic.',
+    },
+  ],
+}
